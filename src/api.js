@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-    baseURL: '/api', // Using relative path for Vite proxy
+    baseURL: import.meta.env.VITE_API_URL || 'https://finance-backend-s9d8.onrender.com/api',
 });
 
 export const fetchTransactions = () => API.get('/transactions');
